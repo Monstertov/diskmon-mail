@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Bug Fixes
+- **Non-ASCII text garbled in some mail clients** (#8): report emails had no `MIME-Version` or `Content-Type` header, so clients such as Foxmail fell back to us-ascii and showed Chinese text like a `friendly_name` as `æˆ‘çš„`. Emails now declare `text/plain; charset=utf-8`.
+
 ## [0.5.1] - 2026-09-30
 
 Audit release: bug and security fixes. No configuration changes required.

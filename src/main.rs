@@ -1,4 +1,4 @@
-// Author: Monstertov
+// Monstertov - https://tov.monster/
 // Purpose: Cross-platform disk space monitor and email alert tool (Rust version of diskmon.py)
 
 use lettre::{Message, SmtpTransport, message::header, Transport, transport::smtp::authentication::Credentials, transport::smtp::client::Tls, transport::smtp::client::TlsParameters};
@@ -539,6 +539,9 @@ body.push_str(&format!(
     let email = Message::builder()
         .from(cfg.email_from.parse().map_err(|e| format!("Invalid sender email address: {e}"))?)
         .mailbox(header::To::from(recipients))
+        // without these headers clients must assume us-ascii, and some (Foxmail) garble non-ASCII text
+        .header(header::MIME_VERSION_1_0)
+        .header(header::ContentType::TEXT_PLAIN)
         .subject(subject)
         .body(body)
         .map_err(|e| format!("Failed to build email message: {e}"))?;
